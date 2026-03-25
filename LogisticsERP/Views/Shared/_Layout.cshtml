@@ -1,0 +1,272 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - Portaz</title>
+    <!-- Font Awesome (ADD THIS) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    @Styles.Render("~/Content/css")
+
+    <!-- PORTAZ Landing CSS -->
+    <link href="~/Content/portaz-landing.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+
+        /* ================= PORTAZ LAYOUT ================= */
+
+        .portaz-body {
+            font-family: 'Inter', sans-serif;
+            /*background: #F4F7FC;*/
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .portaz-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e6ecf5;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(47,95,167,0.05);
+        }
+
+        /* NAV LINKS */
+
+        .navbar-nav > li > a {
+            /*color: #334155 !important;*/
+            font-weight: 500;
+            transition: all .25s ease;
+        }
+
+            .navbar-nav > li > a:hover {
+                color: #ffffff !important;
+            }
+
+
+        /* DEMO BUTTON */
+
+        .nav-demo-btn {
+            background: linear-gradient( 135deg, #2F5FA7, #4F7FD8 );
+            color: #fff !important;
+            border-radius: 8px;
+            padding: 8px 18px !important;
+            margin-left: 12px;
+            font-weight: 600;
+            transition: all .3s ease;
+            margin-top: 10px;
+        }
+
+            .nav-demo-btn:hover {
+                background: linear-gradient( 135deg, #244E8E, #3E6FCC );
+                transform: translateY(-1px);
+            }
+
+
+        /* ================= BRAND LOGO ================= */
+
+        .portaz-brand {
+            display: flex;
+            align-items: center;
+            padding: 0;
+        }
+
+        .portaz-logo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+
+        /* ================= PAGE OFFSET ================= */
+
+        .portaz-main {
+            margin-top: 75px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .portaz-footer {
+            /*background: #ffffff;*/
+            padding: 60px 20px;
+            border-top: 1px solid #e6ecf5;
+        }
+
+        /* FOOTER TITLE GRADIENT */
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 24px;
+            background: linear-gradient( 90deg, #2F5FA7, #4F7FD8, #8FB3F4 );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* FOOTER LINKS */
+
+        .footer-links a {
+            margin: 0 12px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all .25s ease;
+        }
+
+            .footer-links a:hover {
+                color: #2F5FA7;
+            }
+
+
+        /* COPYRIGHT */
+
+        .portaz-footer p {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="portaz-body">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar portaz-navbar navbar-fixed-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <div class="navbar-header">
+                <button type="button"
+                        class="navbar-toggle"
+                        data-toggle="collapse"
+                        data-target="#portazNav">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                @*@Html.ActionLink("PORTAZ", "Index", "Home",
+                    new { area = "" },
+                    new { @class = "navbar-brand portaz-logo" })*@
+
+                <a class="navbar-brand portaz-brand" href="@Url.Action("LogisticsERP","Home")">
+                    <img src="~/Content/Images/portaz_logo.png"
+                         alt="Portaz Logo"
+                         class="portaz-logo" />
+                </a>
+            </div>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="portazNav">
+                <ul class="nav navbar-nav navbar-right">
+
+                    @*<li>@Html.ActionLink("Solutions", "Index", "Solutions")</li>
+                        <li>@Html.ActionLink("Features", "Index", "Features")</li>*@
+                    <li>@Html.ActionLink("Home", "LogisticsERP", "Home")</li>
+                    @*<li>@Html.ActionLink("Solutions", "Solutions", "Home")</li>*@
+                    @*<li>@Html.ActionLink("Solutions", "Solutions", "Home")</li>*@
+                    <li>@Html.ActionLink("Features", "Features", "Home")</li>
+                    @*<li>@Html.ActionLink("Pricing", "Pricing", "Home")</li>*@
+                    <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+
+                    @*<li>
+
+                            <a href="@Url.Action("BookDemo", "Home")" class="nav-demo-btn">
+                                Book Demo
+                            </a>
+                        </li>*@
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <main class="portaz-main">
+        @RenderBody()
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    @*<footer class="portaz-footer">
+            <div class="container text-center">
+
+                <h3 class="footer-logo">PORTAZ</h3>
+
+                <p>
+                    Transport Management Software & Logistics ERP
+                    built for modern Indian transport businesses.
+                </p>
+
+                <div class="footer-links">
+
+                    <a href="@Url.Action("PortazLanding","Home")">Home</a>
+
+
+                    <a href="@Url.Action("Features","Home")">Features</a>
+
+                    <a href="@Url.Action("Contact","Home")">Contact</a>
+                </div>
+
+                <hr />
+
+                <p class="copyright">
+                    © @DateTime.Now.Year Portaz. All Rights Reserved.
+                </p>
+
+            </div>
+        </footer>*@
+    <footer class="portaz-footer">
+        <div class="container text-center">
+
+            <!-- Logo centered above the title -->
+            <div class="footer-logo-wrapper">
+                <a href="@Url.Action("LogisticsERP","Home")">
+                    <img src="~/Content/Images/portaz_logo.png" alt="Portaz Logo" class="portaz-logo" />
+                </a>
+            </div>
+
+            <!-- Footer title -->
+            <h3 class="footer-logo">Logistics ERP</h3>
+
+            <!-- Description -->
+            <p>
+                Transport Management Software & Logistics ERP
+                built for modern Indian transport businesses.
+            </p>
+
+            <!-- Footer navigation links -->
+            <div class="footer-links">
+                <a href="@Url.Action("LogisticsERP","Home")">Home</a>
+                <a href="@Url.Action("Features","Home")">Features</a>
+                <a href="@Url.Action("Contact","Home")">Contact</a>
+            </div>
+
+            <hr />
+
+            <!-- Copyright -->
+            <p class="copyright">
+                © @DateTime.Now.Year Portaz. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- ================= SCRIPTS ================= -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
